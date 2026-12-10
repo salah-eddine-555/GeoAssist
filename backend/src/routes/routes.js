@@ -1,0 +1,35 @@
+import express from 'express';
+import * as AuthController from '../Controllers/AuthController.js';
+import * as SecteurController from '../Controllers/SecteurController.js';
+import * as SiteController from '../Controllers/SiteController.js';
+import * as InterventionController from '../Controllers/InterventionController.js';
+import {verifyToken, isClient, isTechnicien} from '../middlewares/auth.middleware.js';
+import SiteSchema from '../Validations/Site.validation.js';
+import updateSiteValidation from '../Validations/UpdateSite.validation.js';
+import createInterventionSchema from '../Validations/Intervention.validation.js';
+import {validate} from '../middlewares/validation.middleware.js';
+
+const router = express.Router();
+
+
+router.post("/login", AuthController.login);
+router.post("/logout",verifyToken,  AuthController.logout);
+router.get('/me', verifyToken, AuthController.getMe);
+
+// Routes Secteurs and Sites 
+router.get("/secteurs",verifyToken,  isClient, SecteurController.getAll);
+router.post("/sites",verifyToken,  isClient, validate(SiteSchema),  SiteController.createSite)
+router.patch("/sites/:id", verifyToken,  isClient, validate(updateSiteValidation),  SiteController.updateSite)
+router.get("/sites",verifyToken,  isClient, validate(updateSiteValidation),  SiteController.getMySites)
+
+// les routes pour les interventions 
+router.get('/interventions', verifyToken, InterventionController.getInterventions);
+router.post('/interventions',verifyToken, validate(createInterventionSchema), InterventionController.createIntervention);
+router.get('/interventions/:id', verifyToken, InterventionController.getInterventionById);
+
+router.get('/nearby', verifyToken, isTechnicien, InterventionController.getNearbyInterventions );
+
+router.patch('/:interventionId/prendre-en-charge', verifyToken, isTechnicien,  InterventionController.prendreEnCharge);
+
+export default router; 
+
