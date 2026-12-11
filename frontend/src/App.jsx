@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Client from './components/Client/Client.jsx';
 import Technicien from './components/Technicien/Technicien.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
+import SiteMap from './components/Client/SiteMap.jsx';
 
 function App() {
   
@@ -13,16 +14,19 @@ function App() {
 
             <AuthProvider>
 
-                <Routes>
-                    <Route path="/login" element={<Login />} />
+                    <Routes>
+                        <Route path="/login" element={<Login />} />
 
-                    <Route path="/client" element={
-                      <ProtectedRoute allowedRoles={['client']}>
-                          <Client />  
-                      </ProtectedRoute>
-                    } />
+                        <Route path="/client" element={
+                        <ProtectedRoute allowedRoles={['client']}>
+                            <Client />  
+                        </ProtectedRoute>
+                        }>
+                            <Route path="map/sites" element={<SiteMap />} />
 
-               
+                        </Route>
+
+                
                     <Route path="/technicien" element={
                             <ProtectedRoute allowedRoles={['technicien']}>
                                 <Technicien />

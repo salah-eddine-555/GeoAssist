@@ -1,17 +1,16 @@
 import { useForm } from 'react-hook-form';
-import {login as loginService} from '../../services/auth.service';
 import { useAuth } from '../../hooks/useAuth';
 import {useNavigate} from 'react-router-dom';
 
 export default function Login(){
 
     const {register, handleSubmit, formState: {errors}} = useForm();
-    const {setUser} = useAuth();
+    const {setUser, login} = useAuth();
     const navigate  = useNavigate();
     const onSubmit = async(data) => {
       
         try{
-            const res = await loginService(data);
+            const res = await login(data);
             console.log(res);
             setUser(res);
 

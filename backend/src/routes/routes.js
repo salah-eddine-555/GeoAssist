@@ -7,6 +7,7 @@ import {verifyToken, isClient, isTechnicien} from '../middlewares/auth.middlewar
 import SiteSchema from '../Validations/Site.validation.js';
 import updateSiteValidation from '../Validations/UpdateSite.validation.js';
 import createInterventionSchema from '../Validations/Intervention.validation.js';
+import positionSchema from '../Validations/positionValidation.js';
 import {validate} from '../middlewares/validation.middleware.js';
 
 const router = express.Router();
@@ -15,6 +16,7 @@ const router = express.Router();
 router.post("/login", AuthController.login);
 router.post("/logout",verifyToken,  AuthController.logout);
 router.get('/me', verifyToken, AuthController.getMe);
+router.patch('/me/position', verifyToken, isTechnicien, validate(positionSchema), AuthController.updateTechnicienPosition)
 
 // Routes Secteurs and Sites 
 router.get("/secteurs",verifyToken,  isClient, SecteurController.getAll);

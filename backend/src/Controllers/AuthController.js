@@ -2,7 +2,7 @@ import User from '../Models/User.js';
 import {comparePassword} from '../utils/password.js';
 import {cookieOptions} from '../Config/cookie.config.js';
 import jwt from 'jsonwebtoken';
-import {getMe as service} from '../Services/authService.js';
+import * as service from '../Services/authService.js';
 
 export const login = async(req, res) => {
     console.log("login");
@@ -64,7 +64,7 @@ export const getMe = async (req, res, next) => {
 
         const userId = req.user.userId;
 
-        const user = await service(userId);
+        const user = await service.getMe(userId);
 
         return res.status(200).json({
             success: true,
@@ -76,3 +76,22 @@ export const getMe = async (req, res, next) => {
         next(error);
     }
 };
+
+export const updateTechnicienPosition = async(req, res, next) => {
+
+    try{
+        console.log('body content', req.body.coordinates);
+        const userId = req.user.userId;
+        // const { localisation } = req.body;
+
+       await service.updateTechnicienPosition(userId, req.body);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Position mis a jour  avec succes'
+        })
+
+    }catch(err){
+        next(err)
+    }
+}

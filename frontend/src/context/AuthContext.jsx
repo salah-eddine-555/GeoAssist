@@ -1,5 +1,6 @@
 import {useState, useEffect,  createContext} from 'react';
-import {getMe, logout as logoutService} from '../services/auth.service.js';
+import {getMe, login as loginRequest, logout as logoutService, updatePositionTech} from '../services/auth.service.js';
+import { getCurrentLocation } from '../services/geolocation.service.js';
 
 export const AuthContext  = createContext(null);
 
@@ -31,8 +32,28 @@ export function AuthProvider({children}){
         setUser(null);
     };
 
+    const login  = async (data) => {
+        const   user = await loginRequest(data);
+        console.log(user.role);
+        setUser(user);
+
+        if(user.role === 'technicien'){
+            try{
+                console.log('sss', user);
+                const location = await getCurrentLocation();
+                await updatePositionTech(location);
+
+                console.log("position de technicien est engregistere");
+            }catch(err){
+                console.log('Erreur  geolocalisatoin : ', err.message)
+            }
+        }
+
+        return user;
+    }
+
     return (
-        <AuthContext.Provider value={{user, setUser, logout, isLoading,  isAuthenticated: !!user}}>
+        <AuthContext.Provider value={{user, setUser, login, logout, isLoading,  isAuthenticated: !!user}}>
             {children}
         </AuthContext.Provider>
       

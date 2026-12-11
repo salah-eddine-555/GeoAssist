@@ -1,11 +1,15 @@
+import Sidebar from '../Sidebar/Sidebar.jsx';
+import './style/Client.css';
+import {Outlet } from 'react-router-dom';
 
-
-export default function Client(){
-
-
+export default function Client() {
     return (
-        <div>
-            <h2>Client dashboard</h2>
+        <div className="client-layout">
+            <Sidebar />
+
+            <main className="client-content">
+                  <Outlet />
+            </main>
         </div>
-    )
+    );
 }
