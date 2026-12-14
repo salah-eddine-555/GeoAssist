@@ -94,8 +94,10 @@ export const prendreEnCharge = async(req, res, next) => {
 
     try{
         const { interventionId} = req.params;
-        const {rayon} = req.query;
+        const {rayon} = req.body;
         const userId = req.user.userId
+
+        console.log('Rayon et intervention id ',  rayon, interventionId); 
 
         const   intervention = await service.prendreEnCharge(interventionId, userId, rayon);
 
@@ -103,6 +105,20 @@ export const prendreEnCharge = async(req, res, next) => {
             success: true,
             message: 'Intervention prise en charge avec succes',
             data: intervention
+        })
+    }catch(err){ next(err)}
+}
+
+export const getMyTechnicienInterventions = async(req, res, next) => {
+    try{
+        const userId = req.user.userId;
+
+        const missions = await service.getTechnicienInterventions(userId)
+
+        return res.status(200).json({
+            success: true,
+            message: 'les mission sont recupere',
+            data: missions
         })
     }catch(err){ next(err)}
 }

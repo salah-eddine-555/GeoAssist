@@ -32,6 +32,39 @@ export const getInterventionById = async (id) => {
     );
 
     console.log(res.data.data);
+    return res.data.data;
+};
+
+
+
+export const fetchProcheInterventions = async (rayon) => {
+
+    const res = await api.get(API_ENDPOINTS.INTERVENTIONS.NEARBY, { params: { rayon }});
+
+    console.log(res.data.data);
+
+    return res.data.data;
+}
+
+export const prendEnChargeIntervention = async (interventionId, rayon) => {
+
+        console.log(interventionId, rayon);
+
+        const res = await api.patch(
+        API_ENDPOINTS.INTERVENTIONS.TAKE_CHARGE(interventionId),
+        { rayon }
+    );
+    console.log(res.data);
+
+    return res.data;
+}
+
+export const getMyTechnicienInterventions = async () => {
+    const res = await api.get(
+        API_ENDPOINTS.INTERVENTIONS.GET_MY_TECHNICIEN_INTERVENTIONS
+    );
+
+    console.log(res.data.data);
 
     return res.data.data;
 };

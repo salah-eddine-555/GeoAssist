@@ -33,5 +33,11 @@ router.get('/nearby', verifyToken, isTechnicien, InterventionController.getNearb
 
 router.patch('/:interventionId/prendre-en-charge', verifyToken, isTechnicien,  InterventionController.prendreEnCharge);
 
+router.get(
+    '/technicien/interventions',
+    verifyToken,
+    isTechnicien,
+    InterventionController.getMyTechnicienInterventions
+);
 export default router; 
 

@@ -1,6 +1,9 @@
 
+import { useNavigate } from 'react-router-dom';
+
 export default function ListeInterventions({ interventions = [] }) {
 
+    const navigate = useNavigate();
 
     const getStatusInfo = (statut) => {
         const statuses = {
@@ -49,6 +52,7 @@ export default function ListeInterventions({ interventions = [] }) {
                     <div
                         className={`intervention-card ${statusInfo.className}`}
                         key={intervention._id}
+                        onClick={() => navigate(`/client/interventions/${intervention._id}`)}
                     >
 
                         <div className="intervention-card-header">

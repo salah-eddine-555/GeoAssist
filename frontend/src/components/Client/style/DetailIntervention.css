@@ -1,0 +1,248 @@
+
+.detail-intervention-container {
+    padding: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    color: #1e293b;
+}
+
+/* Header */
+.detail-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.detail-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.detail-back-btn:hover {
+    color: #1d4ed8;
+}
+
+/* Main card */
+.detail-main-card,
+.detail-info-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.detail-title-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.detail-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.detail-title-section h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.detail-title-section p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Description */
+.detail-description-section {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.detail-description-section h5 {
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+.detail-description-section p {
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* General information */
+.detail-info-card h4 {
+    font-size: 17px;
+    font-weight: 650;
+    margin-bottom: 25px;
+}
+
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.detail-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.detail-info-item > i {
+    font-size: 21px;
+    color: #2563eb;
+}
+
+.detail-info-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-info-item span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.detail-info-item strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Status */
+.intervention-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.status-assigned {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.status-progress {
+    color: #7e22ce;
+    background: #f3e8ff;
+}
+
+.status-completed {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.status-unknown {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+/* History */
+.detail-history {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.detail-history-item {
+    display: flex;
+    gap: 14px;
+}
+
+.history-indicator {
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+    margin-top: 5px;
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+.history-content p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* Notes */
+.detail-note {
+    padding: 15px;
+    border-radius: 9px;
+    background: #f8fafc;
+    margin-bottom: 12px;
+}
+
+.detail-note p {
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.detail-note small {
+    color: #94a3b8;
+}
+
+.detail-empty {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Loading and errors */
+.detail-loading,
+.detail-error {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .detail-intervention-container {
+        padding: 15px;
+    }
+
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-main-card,
+    .detail-info-card {
+        padding: 18px;
+    }
+
+    .detail-title-section h2 {
+        font-size: 19px;
+    }
+}

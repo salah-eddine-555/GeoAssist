@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Intervention from '../Models/Intervention.js';
 import Site from '../Models/Site.js';
 import Secteur from '../Models/Secteur.js';
@@ -311,7 +312,7 @@ export const prendreEnCharge = async (interventionId, userId, rayon) => {
                     }
                 },
                 {
-                    new: true,
+                    new: 'after',
                     session
                 }
             );
@@ -366,4 +367,26 @@ export const prendreEnCharge = async (interventionId, userId, rayon) => {
     }
 };
 
+
+export const getTechnicienInterventions = async (userId) => {
+
+    // 1. Vérifier que le technicien existe
+    const technicien = await User.findById(userId);
+
+    if (!technicien || technicien.role !== 'technicien') {
+        throw new Error('Technicien introuvable');
+    }
+
+    // 2. Récupérer toutes les missions du technicien
+    const missions = await Intervention.find({
+        technicien: userId
+    })
+    .populate('client', 'firstname lastname email')
+    .populate('site', 'name address')
+    .populate('secteur', 'code label')
+    .populate('technicien', 'firstname lastname')
+    .sort({ createdAt: -1 });
+
+    return missions;
+};
 
