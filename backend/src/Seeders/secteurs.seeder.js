@@ -1,86 +1,84 @@
 
-import dotenv from 'dotenv';
-import path from 'path';
+import fs from 'node:fs';
+import mongoose from 'mongoose';
 
-dotenv.config({
-    path: path.resolve(process.cwd(), '../.env')
+import Secteur from '../Models/Secteur.js';
+import connectDB from '../config/db.js';
+
+// 1. Lire le fichier GeoJSON
+const geojson = JSON.parse(
+  fs.readFileSync(
+    new URL('../data/marrakech-safi.geojson', import.meta.url),
+    'utf8'
+  )
+);
+
+// 2. Vérifier le GeoJSON
+if (geojson.type !== 'FeatureCollection') {
+  throw new Error('Le fichier GeoJSON doit être une FeatureCollection');
+}
+
+// 3. Transformer chaque commune en document Secteur
+const secteurs = geojson.features.map((feature) => {
+  const { properties, geometry } = feature;
+
+  if (!properties?.code || !properties?.name) {
+    throw new Error('Une commune ne possède pas de code ou de nom');
+  }
+
+  if (
+    !geometry ||
+    !['Polygon', 'MultiPolygon'].includes(geometry.type)
+  ) {
+    throw new Error(
+      `Géométrie invalide pour la commune ${properties.name}`
+    );
+  }
+
+  return {
+    code: properties.code,
+    label: properties.name,
+    zone: {
+      type: geometry.type,
+      coordinates: geometry.coordinates
+    },
+    active: true
+  };
 });
 
-import mongoose from 'mongoose';
-import ConnectDB from '../Config/db.js';
-import Secteur from '../Models/Secteur.js';
+// 4. Seeder la collection
+const seedSecteurs = async () => {
+  try {
+    await connectDB();
 
+    const operations = secteurs.map((secteur) => ({
+      updateOne: {
+        filter: { code: secteur.code },
+        update: {
+          $set: {
+            label: secteur.label,
+            zone: secteur.zone
+          },
+          $setOnInsert: {
+            active: true
+          }
+        },
+        upsert: true
+      }
+    }));
 
-const secteurSeeder = async () => {
+    const result = await Secteur.bulkWrite(operations);
 
-    try {
-        console.log('Starting secteur seeder...');
+    console.log('Seeder Secteurs terminé !');
+    console.log('Communes traitées:', secteurs.length);
+    console.log('Documents ajoutés:', result.upsertedCount);
+    console.log('Documents modifiés:', result.modifiedCount);
 
-        // 1. Connexion à la base de données
-        await ConnectDB();
-
-        // 2. Liste des secteurs
-        const secteurs = [
-            {
-                code: 'NORD',
-                label: 'Secteur Nord',
-                active: true
-            },
-            {
-                code: 'SUD',
-                label: 'Secteur Sud',
-                active: true
-            },
-            {
-                code: 'EST',
-                label: 'Secteur Est',
-                active: true
-            },
-            {
-                code: 'OUEST',
-                label: 'Secteur Ouest',
-                active: false
-            },
-            {
-                code: 'CENTRE',
-                label: 'Secteur Centre',
-                active: true
-            }
-        ];
-
-        // 3. Parcourir les secteurs
-        for (const secteur of secteurs) {
-
-            // 4. Vérifier si le secteur existe déjà
-            const existingSecteur = await Secteur.findOne({
-                code: secteur.code
-            });
-
-            if (existingSecteur) {
-                console.log(
-                    `Secteur ${secteur.code} existe déjà dans notre base de données`
-                );
-                continue;
-            }
-
-            // 5. Créer le nouveau secteur
-            const newSecteur = new Secteur({
-                ...secteur
-            });
-
-            await newSecteur.save();
-            console.log('seeding success');
-        }
-
-        console.log('Seeding secteurs completed successfully');
-
-    } catch (err) {
-        console.log('Error seeder secteurs:', err);
-
-    } finally {
-        await mongoose.disconnect();
-
-    }
+  } catch (error) {
+    console.error('Erreur Seeder:', error);
+  } finally {
+    await mongoose.disconnect();
+  }
 };
 
-secteurSeeder();
+seedSecteurs();

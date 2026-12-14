@@ -31,29 +31,3 @@ export const getCurrentLocation = () => {
         )
     })
 }
-
-// export const getCurrentLocation = () => {
-//         console.log("entre getCurrentLocation");
-//             if(!navigator.geolocation){
-//                 console.error('Giolocalisation n est pas supporte pour ce navigateur');
-//                 return;
-//             }
-
-//             navigator.geolocation.getCurrentPosition(
-//                 async (position) => {
-//                     const {latitude, longitude} = position.coords;
-//                     console.log('latitude', latitude);
-//                     console.log('longitude', longitude);
-
-//                     const localisation = {
-//                         type: 'Point',
-//                         coordinates: [longitude, latitude]
-//                     }
-//                     // console.log(localisation);
-//                 },
-//                 (error) => {
-//                     console.log('error lorsuqe la recuperation des coordonee du divice', error.message);
-//                 }
-//             )
-        
-//     }

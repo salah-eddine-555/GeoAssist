@@ -1,6 +1,7 @@
 import Site from '../Models/Site.js';
 import Secteur from '../Models/Secteur.js';
 import Intervention from '../Models/Intervention.js';
+import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 
 
 
@@ -13,6 +14,32 @@ export const createSite = async(siteData, clientId) => {
 
     if(!secteur){
         const error = new Error("Secteur introuvable ou inactif ");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    if (
+        !siteData.localisation ||
+        siteData.localisation.type !== 'Point' ||
+        !Array.isArray(siteData.localisation.coordinates) ||
+        siteData.localisation.coordinates.length !== 2
+    ) {
+        const error = new Error("Localisation invalide");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    const point = {
+        type:'Point',
+        coordinates: siteData.localisation.coordinates
+    };
+
+    const isInside = booleanPointInPolygon(point, secteur.zone)
+
+    if (!isInside) {
+        const error = new Error(
+            "Le site n'est pas inclus dans les secteurs définis."
+        );
         error.statusCode = 400;
         throw error;
     }

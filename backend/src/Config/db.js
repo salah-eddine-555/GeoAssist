@@ -12,6 +12,7 @@ const ConnectDB = async() => {
 
     try{    
         connection = await mongoose.connect(process.env.MONGO_URI);
+
         console.log('la connexion et reussit ')
         return connection;
     }catch(err){

@@ -16,6 +16,19 @@ const secteurSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
+    zone : {
+        type: {
+            type: String,
+            enum: ['Polygon', 'MultiPolygon'],
+            required: true
+        },
+        coordinates: {
+            type:  mongoose.Schema.Types.Mixed,
+            required: true
+        }
+    },
+
+
 
     active: {
       type: Boolean,

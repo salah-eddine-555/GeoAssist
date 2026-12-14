@@ -9,13 +9,13 @@ export const API_ENDPOINTS = {
     },
 
     SECTEURS: {
-        GET_ALL: "api/secteurs",
+        GET_ALL: "/api/secteurs",
     },
 
     SITES: {
-        GET_ALL: "api/sites",
-        CREATE: "api/sites",
-        UPDATE: (id) => `api/sites/${id}`,
+        GET_ALL: "/api/sites",
+        CREATE: "/api/sites",
+        UPDATE: (id) => `/api/sites/${id}`,
     },
 
     INTERVENTIONS: {

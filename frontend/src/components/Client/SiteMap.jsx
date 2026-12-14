@@ -1,45 +1,169 @@
-import {MapContainer,TileLayer,Marker, Popup, useMapEvents} from 'react-leaflet';
+import {
+    MapContainer,
+    TileLayer,
+    Marker,
+    Popup,
+    useMapEvents,
+    GeoJSON
+} from 'react-leaflet';
+
 import 'leaflet/dist/leaflet.css';
-import {useState} from 'react';
+import { useState, useEffect } from 'react';
+import * as service from '../../services/site.service.js';
 
-export default function SiteMap(){
-     const [position, setPosition] = useState([]);
+import { getAllSecteurs } from '../../services/secteur.service.js';
+import ModalSite from './ModalSite.jsx';
+import './style/SiteMap.css';
+
+function MapEvent({ onPositionChange }) {
+
+    useMapEvents({
+        click(e) {
+            const { lat, lng } = e.latlng;
+
+            onPositionChange([lat, lng]);
+        }
+    });
+    
+    return null;
+}
+
+export default function SiteMap() {
+
+    const [position, setPosition] = useState(null);
+    const [secteurs, setSecteurs] = useState([]);
+    const [showModal, setShowModal] = useState(false);
 
 
-     const MapEvent = ({setEvent}) => {
-        useMapEvents({
-            click(e){
-                console.log(e)
-                const {lat, lng} = e.latlng
-                setPosition([lat, lng])
+    // console.log(position);
+    useEffect(() => {
+
+        const getSecteurs = async () => {
+            try {
+                const res = await getAllSecteurs();
+                setSecteurs(res);
+
+            } catch (err) {
+                console.log(
+                    'Erreur récupération secteurs',
+                    err.message
+                );
             }
-        })
-        return null;
-     }
+        };
 
-     const handler  = ({lat, lng}) => {
-        console.log("younes")
-        console.log(lat, lng)
-     }
+        getSecteurs();
 
+    }, []);
 
-     console.log(position)
-   return (
-    <>
-    <MapContainer style={{height:"500px"}} center={[32.247338483984244,-8.52176977929912]} zoom={13} scrollWheelZoom={false}>
-    <TileLayer
-      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    const geoJsonData = {
+        type: 'FeatureCollection',
+        features: secteurs.map((secteur) => ({
+            type: 'Feature',
+            properties: {
+                code: secteur.code,
+                label: secteur.label
+            },
+            geometry: secteur.zone
+        }))
+    };
 
-    />
-    <MapEvent setEvent={handler}/>
-    <Marker  position={position}>
-      <Popup>
-        A pretty CSS3 popup. <br /> Easily customizable.
-      </Popup>
-    </Marker>
-  </MapContainer>
-    </>
-  
-)
+    const handleCreateSite = async(data) => {
+        console.log('Site à créer:', data);
+
+        try{  
+          const res = await service.createSite(data);
+
+          console.log(res);
+          
+        }catch(err){console.log("erreur lorsque la creation d'u noveau site ", err.message)}
+    };
+
+    return (
+
+        <div className="site-container">
+
+            {/* Section Formulaire */}
+            <div className="site-form">
+
+                {!showModal && (
+                    <button
+                        className="btn btn-primary mb-3"
+                        onClick={() => setShowModal(true)}
+                    >
+                        <i className="bi bi-plus-circle me-2"></i>
+                        Ajouter un site
+                    </button>
+                )}
+
+                {showModal && (
+                    <ModalSite
+                        position={position}
+                        secteurs={secteurs}
+                        onClose={() => setShowModal(false)}
+                        onSubmit={handleCreateSite}
+                    />
+                )}
+
+            </div>
+
+            {/* Section Map */}
+            <div className="site-map">
+
+                <MapContainer
+                    style={{
+                        height: '600px',
+                        width: '100%'
+                    }}
+                    center={[32.247338, -8.521769]}
+                    zoom={13}
+                    scrollWheelZoom={false}
+                >
+
+                    <TileLayer
+                        attribution='&copy; OpenStreetMap contributors'
+                        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
+
+                    <MapEvent
+                        onPositionChange={setPosition}
+                    />
+
+                    {secteurs.length > 0 && (
+                        <GeoJSON
+                            data={geoJsonData}
+                            style={() => ({
+                                color: '#2563eb',
+                                weight: 2,
+                                fillColor: '#60a5fa',
+                                fillOpacity: 0.2
+                            })}
+                            onEachFeature={(feature, layer) => {
+                                layer.bindPopup(
+                                    `<strong>${feature.properties.label}</strong>`
+                                );
+                                layer.on('click', (e) => {
+                                  const {lat, lng} = e.latlng;
+
+                                  console.log(lat, lng);
+
+                                  setPosition([lat, lng])
+                                })
+                            }}
+                        />
+                    )}
+
+                    {position && (
+                        <Marker position={position}>
+                            <Popup>
+                                Position du nouveau site
+                            </Popup>
+                        </Marker>
+                    )}
+
+                </MapContainer>
+
+            </div>
+
+        </div>
+    );
 }
