@@ -5,14 +5,21 @@ export default function FormDynamique({
     fields = [],
     onSubmit,
     submitLabel = 'Enregistrer',
-    position
+    position,
+    initialValues = {}
 }) {
     const {
         register,
         handleSubmit,
          setValue,
+         reset,
         formState: { errors }
     } = useForm();
+
+
+useEffect(() => {
+    reset(initialValues);
+}, [initialValues, reset])
 
 
 useEffect(() => {

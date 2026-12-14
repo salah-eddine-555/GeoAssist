@@ -22,7 +22,7 @@ router.patch('/me/position', verifyToken, isTechnicien, validate(positionSchema)
 router.get("/secteurs",verifyToken,  isClient, SecteurController.getAll);
 router.post("/sites",verifyToken,  isClient, validate(SiteSchema),  SiteController.createSite)
 router.patch("/sites/:id", verifyToken,  isClient, validate(updateSiteValidation),  SiteController.updateSite)
-router.get("/sites",verifyToken,  isClient, validate(updateSiteValidation),  SiteController.getMySites)
+router.get("/sites",verifyToken,  isClient,   SiteController.getMySites)
 
 // les routes pour les interventions 
 router.get('/interventions', verifyToken, InterventionController.getInterventions);

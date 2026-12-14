@@ -24,12 +24,12 @@ export const createSite = async (siteData) => {
 
 
 export const updateSite = async (id, siteData) => {
-    const res = await api.put(
+    const res = await api.patch(
         API_ENDPOINTS.SITES.UPDATE(id),
         siteData
     );
 
-    console.log(res.data.data);
+    console.log(res.data);
 
     return res.data.data;
 };

@@ -6,8 +6,12 @@ export default function ModalSite({
     position,
     secteurs,
     onSubmit,
-    onClose
+    onClose,
+    initialData = null ,
 }) {
+
+
+    const isUpdate = Boolean(initialData);
 
     const fields = [
         {
@@ -57,7 +61,17 @@ export default function ModalSite({
         }
     ];
 
+    const initialValues = initialData ? {
+        name: initialData.name,
+        address: initialData.address,
+        secteur: initialData.secteur?._id || initialData.secteur,
+        latitude: initialData.localisation.coordinates[1],
+        longitude: initialData.localisation.coordinates[0]
+    } : {};
+
+
     const handleSubmit = (data) => {
+
         const siteData = {
             name: data.name,
             address: data.address,
@@ -86,8 +100,18 @@ export default function ModalSite({
                         </div>
 
                         <div>
-                            <h4>Ajouter un nouveau site</h4>
-                            <p>Renseignez les informations du site</p>
+                             <h4>
+                                {isUpdate
+                                    ? 'Modifier le site'
+                                    : 'Ajouter un nouveau site'
+                                }
+                            </h4>
+                            <p>
+                                {isUpdate
+                                    ? 'Modifier les informations et la position du site'
+                                    : 'Renseignez les informations du site'
+                                }
+                            </p>
                         </div>
                     </div>
 
@@ -113,7 +137,12 @@ export default function ModalSite({
                         fields={fields}
                         onSubmit={handleSubmit}
                         position={position}
-                        submitLabel="Créer le site"
+                        initialValues={initialValues}
+                        submitLabel={
+                            isUpdate
+                                ? 'Enregistrer les modifications'
+                                : 'Créer le site'
+                        }
                     />
 
                     <div className="site-modal-footer">

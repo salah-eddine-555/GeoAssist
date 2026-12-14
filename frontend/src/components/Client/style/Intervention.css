@@ -1,0 +1,188 @@
+
+.intervention-container {
+    padding: 25px;
+    width: 100%;
+}
+
+.intervention-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.intervention-header h2 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.intervention-header p {
+    color: #6b7280;
+    margin: 0;
+}
+
+.intervention-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.intervention-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.intervention-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    color: #6b7280;
+}
+
+.intervention-empty i {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .intervention-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+.intervention-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.intervention-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #9ca3af;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.intervention-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.intervention-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.intervention-card-header h5 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.intervention-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* À prendre en charge */
+.status-pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.intervention-card.status-pending {
+    border-left-color: #f59e0b;
+}
+
+/* Affectée */
+.status-assigned {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.intervention-card.status-assigned {
+    border-left-color: #3b82f6;
+}
+
+/* En cours */
+.status-progress {
+    color: #7e22ce;
+    background: #f3e8ff;
+}
+
+.intervention-card.status-progress {
+    border-left-color: #a855f7;
+}
+
+/* Terminée */
+.status-completed {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.intervention-card.status-completed {
+    border-left-color: #22c55e;
+}
+
+.status-unknown {
+    color: #374151;
+    background: #e5e7eb;
+}
+
+.intervention-card.status-unknown {
+    border-left-color: #9ca3af;
+}
+
+.intervention-description {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.intervention-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 15px;
+}
+
+.intervention-details div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.intervention-details i {
+    font-size: 16px;
+    color: #64748b;
+}

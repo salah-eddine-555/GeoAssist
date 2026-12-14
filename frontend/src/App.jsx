@@ -5,6 +5,7 @@ import Client from './components/Client/Client.jsx';
 import Technicien from './components/Technicien/Technicien.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import SiteMap from './components/Client/SiteMap.jsx';
+import Intervention from './components/Client/Intervention.jsx';
 
 function App() {
   
@@ -23,6 +24,7 @@ function App() {
                         </ProtectedRoute>
                         }>
                             <Route path="map/sites" element={<SiteMap />} />
+                            <Route path="interventions" element={<Intervention />} />
 
                         </Route>
 

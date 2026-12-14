@@ -97,7 +97,7 @@ const interventionSchema = new Schema(
                 'a_prendre_en_charge',
                 'affectee',
                 'en_cours',
-                'terminee'
+                'terminee'  
             ],
             default: 'a_prendre_en_charge'
         },

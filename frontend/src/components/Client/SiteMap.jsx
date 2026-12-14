@@ -6,7 +6,7 @@ import {
     useMapEvents,
     GeoJSON
 } from 'react-leaflet';
-
+import siteIcon from '../../assets/icons/SiteMarker.js';
 import 'leaflet/dist/leaflet.css';
 import { useState, useEffect } from 'react';
 import * as service from '../../services/site.service.js';
@@ -33,7 +33,34 @@ export default function SiteMap() {
     const [position, setPosition] = useState(null);
     const [secteurs, setSecteurs] = useState([]);
     const [showModal, setShowModal] = useState(false);
+    const [sites, setSites] = useState([]);
+    const [selectedSite, setSelectedSite] = useState(null);
 
+
+    const handleSelectSite = (site) => {
+        setSelectedSite(site);
+
+        const coordinates  =  site.localisation.coordinates;
+        setPosition([coordinates[1], coordinates[0]]);
+
+        setShowModal(true);
+    }
+
+
+
+    const fetchSites = async () => {
+    try {
+        const res = await service.getAllSites();
+
+        setSites(res);
+
+    } catch (err) {
+        console.log(
+            "Erreur récupération des sites:",
+            err.message
+        );
+    }
+};
 
     // console.log(position);
     useEffect(() => {
@@ -52,6 +79,7 @@ export default function SiteMap() {
         };
 
         getSecteurs();
+        fetchSites();
 
     }, []);
 
@@ -68,15 +96,26 @@ export default function SiteMap() {
     };
 
     const handleCreateSite = async(data) => {
-        console.log('Site à créer:', data);
-
         try{  
-          const res = await service.createSite(data);
-
-          console.log(res);
+          await service.createSite(data);
+         setShowModal(false)
           
         }catch(err){console.log("erreur lorsque la creation d'u noveau site ", err.message)}
     };
+
+    const handleUpdateSite = async(data) => {
+        try{
+            await service.updateSite(selectedSite._id, data);
+            
+            await fetchSites();
+            setShowModal(false);
+            setSelectedSite(null);
+            setPosition(null);
+
+        }catch(err){
+            console.log("Errure lorsque la modification d'un site ", err.response?.data?.message)
+        }
+    }
 
     return (
 
@@ -99,8 +138,9 @@ export default function SiteMap() {
                     <ModalSite
                         position={position}
                         secteurs={secteurs}
+                        initialData={selectedSite}
                         onClose={() => setShowModal(false)}
-                        onSubmit={handleCreateSite}
+                        onSubmit={selectedSite ? handleUpdateSite : handleCreateSite}
                     />
                 )}
 
@@ -151,7 +191,32 @@ export default function SiteMap() {
                             }}
                         />
                     )}
+                    /** ic on afficher les position si existe */
+                    {sites.map((site) => {
+                        const coordinates = site.localisation.coordinates;
 
+                        const sitePosition = [coordinates[1], coordinates[0]]
+
+                        return (
+                            <Marker
+                                key={site._id}
+                                position={sitePosition}
+                                icon={siteIcon}
+                            >
+                                 <Popup>
+                                    <strong>{site.name}</strong>
+                                    <br />
+                                    Adresse : {site.address}
+
+                                     <button
+                                         onClick={() => handleSelectSite(site)}
+                                    >
+                                         Modifier
+                                    </button>
+                                </Popup>
+                            </Marker>
+                        )
+                    })}
                     {position && (
                         <Marker position={position}>
                             <Popup>
