@@ -202,6 +202,7 @@ export const getNearbyInterventions  = async (userId, rayon) => {
                 _id: 1, 
                 titre: 1,
                 site: '$site.name',
+                location: 1,
                 secteur: '$secteur.label',
                 distanceKm: {
                     $round: [{ $divide: ['$distanceMetres', 1000]}, 2]
